@@ -410,6 +410,8 @@ osb sandbox list -o yaml
 osb file cat <sandbox-id> /workspace/hello.txt -o raw
 ```
 
+`file cat` preserves ANSI escape sequences in text sent to a pipe or redirected to a file. Use `file download` when you need the original bytes.
+
 Not every command supports every format. Use `--help` on the specific command when in doubt.
 
 ## Command Groups

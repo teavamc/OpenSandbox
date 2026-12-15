@@ -79,6 +79,8 @@ osb file cat <sandbox-id> /path/to/file -o raw
 osb file write <sandbox-id> /path/to/file -c "hello" -o json
 ```
 
+Use `file cat` for decoded text, including ANSI sequences. Use `file download` for a byte-for-byte copy.
+
 Use `write` with `-c/--content` when the new content is known directly. If the content should come from stdin, omit `-c` and pipe or paste the content into the command.
 
 Edit existing content:

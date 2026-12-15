@@ -71,12 +71,14 @@ def file_cat(
     encoding: str,
     output_format: str | None,
 ) -> None:
-    """Read a file from the sandbox."""
+    """Read a text file, preserving ANSI sequences even when redirected."""
     prepare_output(obj, output_format, allowed=("raw",), fallback="raw")
     sandbox = obj.connect_sandbox(sandbox_id)
     try:
         content = sandbox.files.read_file(path, encoding=encoding)
-        click.echo(content, nl=False)
+        # Click strips ANSI sequences from redirected output, including file content.
+        sys.stdout.write(content)
+        sys.stdout.flush()
     finally:
         sandbox.close()
 

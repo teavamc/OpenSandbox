@@ -1241,6 +1241,18 @@ class TestSandboxHealth:
 
 
 class TestFileCat:
+    def test_cat_preserves_ansi_in_redirected_raw_output(self, runner: CliRunner) -> None:
+        content = "build: \x1b[32mOK\x1b[0m"
+        sandbox = MagicMock()
+        sandbox.files.read_file.return_value = content
+
+        result = _invoke(
+            runner, ["file", "cat", "sb-1", "/build.log", "-o", "raw"], sandbox=sandbox
+        )
+
+        assert result.exit_code == 0
+        assert result.stdout == content
+
     def test_cat_outputs_content(self, runner: CliRunner) -> None:
         mock_sb = MagicMock()
         mock_sb.files.read_file.return_value = "hello world"
