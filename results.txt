@@ -1,0 +1,27 @@
+Before and after: npm run build succeeded (TypeScript + Vite).
+Before: controls
+PASS immediate ['Running', True]
+PASS idle stable entry: one GET
+After: all 14 cases including the same controls
+PASS resume ['Running', True]
+PASS pause ['Paused', False]
+PASS immediate ['Running', True]
+PASS lag ['Running', True]
+PASS admin ['Running', True]
+PASS failed ['Failed', False]
+PASS error one error, no loop
+PASS manual refresh cancels prior timer
+PASS navigate old target stopped
+PASS switch old target stopped
+PASS timeout timeout and cleanup
+PASS hung timeout and cleanup
+PASS entry observed in-progress state on entry
+PASS idle stable entry: one GET
+
+Replayed with the formatted evidence scripts on the original build (expected failures)
+FAIL resume (['Resuming', False], ['Running', True])
+FAIL pause (['Pausing', False], ['Paused', False])
+
+Same checks on the patched build
+PASS pause ['Paused', False]
+PASS resume ['Running', True]

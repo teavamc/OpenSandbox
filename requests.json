@@ -1,0 +1,186 @@
+[
+  {
+    "scenario": "resume",
+    "build": "before",
+    "delay_s": 2.7,
+    "last_frame_s": 6.655,
+    "observed": [
+      "Resuming",
+      false
+    ],
+    "expected": "Running",
+    "requests": [
+      [
+        "GET",
+        null,
+        "Paused",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "POST",
+        0.0,
+        "Resuming",
+        "/api/sandboxes/sbx-042/resume",
+        ""
+      ],
+      [
+        "GET",
+        0.008,
+        "Resuming",
+        "/api/sandboxes/sbx-042",
+        ""
+      ]
+    ],
+    "api_readback": "Running",
+    "after_refresh": [
+      "Running",
+      true
+    ]
+  },
+  {
+    "scenario": "resume",
+    "build": "after",
+    "delay_s": 2.7,
+    "last_frame_s": 6.642,
+    "observed": [
+      "Running",
+      true
+    ],
+    "expected": "Running",
+    "requests": [
+      [
+        "GET",
+        null,
+        "Paused",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "POST",
+        0.0,
+        "Resuming",
+        "/api/sandboxes/sbx-042/resume",
+        ""
+      ],
+      [
+        "GET",
+        0.022,
+        "Resuming",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "GET",
+        2.037,
+        "Resuming",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "GET",
+        4.057,
+        "Running",
+        "/api/sandboxes/sbx-042",
+        ""
+      ]
+    ],
+    "api_readback": "Running",
+    "after_refresh": [
+      "Running",
+      true
+    ]
+  },
+  {
+    "scenario": "pause",
+    "build": "before",
+    "delay_s": 2.7,
+    "last_frame_s": 6.665,
+    "observed": [
+      "Pausing",
+      false
+    ],
+    "expected": "Paused",
+    "requests": [
+      [
+        "GET",
+        null,
+        "Running",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "POST",
+        0.0,
+        "Pausing",
+        "/api/sandboxes/sbx-042/pause",
+        ""
+      ],
+      [
+        "GET",
+        0.01,
+        "Pausing",
+        "/api/sandboxes/sbx-042",
+        ""
+      ]
+    ],
+    "api_readback": "Paused",
+    "after_refresh": [
+      "Paused",
+      false
+    ]
+  },
+  {
+    "scenario": "pause",
+    "build": "after",
+    "delay_s": 2.7,
+    "last_frame_s": 6.659,
+    "observed": [
+      "Paused",
+      false
+    ],
+    "expected": "Paused",
+    "requests": [
+      [
+        "GET",
+        null,
+        "Running",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "POST",
+        0.0,
+        "Pausing",
+        "/api/sandboxes/sbx-042/pause",
+        ""
+      ],
+      [
+        "GET",
+        0.019,
+        "Pausing",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "GET",
+        2.04,
+        "Pausing",
+        "/api/sandboxes/sbx-042",
+        ""
+      ],
+      [
+        "GET",
+        4.046,
+        "Paused",
+        "/api/sandboxes/sbx-042",
+        ""
+      ]
+    ],
+    "api_readback": "Paused",
+    "after_refresh": [
+      "Paused",
+      false
+    ]
+  }
+]
