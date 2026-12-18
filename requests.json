@@ -1,0 +1,158 @@
+[
+  {
+    "build": "before",
+    "role": "tenant",
+    "transition_s": 2.7,
+    "expected": "Ready",
+    "observed": "Creating",
+    "requests": [
+      [
+        "GET",
+        "/api/snapshots",
+        "page=1&pageSize=20",
+        null,
+        "Creating"
+      ],
+      [
+        "POST",
+        "/api/sandboxes/sbx-042/snapshots",
+        "",
+        0.0,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/snapshots",
+        "page=1&pageSize=20",
+        0.009,
+        "Creating"
+      ]
+    ],
+    "last_frame_s": 6.977,
+    "readback": "Ready"
+  },
+  {
+    "build": "after",
+    "role": "tenant",
+    "transition_s": 2.7,
+    "expected": "Ready",
+    "observed": "Ready",
+    "requests": [
+      [
+        "GET",
+        "/api/snapshots",
+        "page=1&pageSize=20",
+        null,
+        "Creating"
+      ],
+      [
+        "POST",
+        "/api/sandboxes/sbx-042/snapshots",
+        "",
+        0.0,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/snapshots",
+        "page=1&pageSize=20",
+        0.006,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/snapshots/snap-042",
+        "",
+        2.011,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/snapshots/snap-042",
+        "",
+        4.017,
+        "Ready"
+      ]
+    ],
+    "last_frame_s": 6.948,
+    "readback": "Ready"
+  },
+  {
+    "build": "before",
+    "role": "admin",
+    "transition_s": 2.7,
+    "expected": "Failed",
+    "observed": "Creating",
+    "requests": [
+      [
+        "GET",
+        "/api/admin/snapshots",
+        "tenant=studio&page=1&pageSize=20",
+        null,
+        "Creating"
+      ],
+      [
+        "POST",
+        "/api/admin/sandboxes/sbx-042/snapshots",
+        "tenant=studio",
+        0.0,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/admin/snapshots",
+        "tenant=studio&page=1&pageSize=20",
+        0.011,
+        "Creating"
+      ]
+    ],
+    "last_frame_s": 6.974,
+    "readback": "Failed"
+  },
+  {
+    "build": "after",
+    "role": "admin",
+    "transition_s": 2.7,
+    "expected": "Failed",
+    "observed": "Failed",
+    "requests": [
+      [
+        "GET",
+        "/api/admin/snapshots",
+        "tenant=studio&page=1&pageSize=20",
+        null,
+        "Creating"
+      ],
+      [
+        "POST",
+        "/api/admin/sandboxes/sbx-042/snapshots",
+        "tenant=studio",
+        0.0,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/admin/snapshots",
+        "tenant=studio&page=1&pageSize=20",
+        0.005,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/admin/snapshots/snap-042",
+        "tenant=studio",
+        2.014,
+        "Creating"
+      ],
+      [
+        "GET",
+        "/api/admin/snapshots/snap-042",
+        "tenant=studio",
+        4.026,
+        "Failed"
+      ]
+    ],
+    "last_frame_s": 6.968,
+    "readback": "Failed"
+  }
+]

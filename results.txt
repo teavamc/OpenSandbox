@@ -1,0 +1,25 @@
+Both builds passed npm run build (TypeScript + Vite).
+Original 491bd1477, focused controls and expected failures
+test_ready (__main__.SnapshotProgress.test_ready) ... ERROR
+test_admin_failure (__main__.SnapshotProgress.test_admin_failure) ... ERROR
+test_immediate (__main__.SnapshotProgress.test_immediate) ... ok
+playwright._impl._errors.TimeoutError: Timeout 3500ms exceeded while waiting for event "requestfinished"
+playwright._impl._errors.TimeoutError: Timeout 3500ms exceeded while waiting for event "requestfinished"
+
+Patched 7809673ce, all cases
+test_admin_failure (__main__.SnapshotProgress.test_admin_failure) ... ok
+test_change_tenant (__main__.SnapshotProgress.test_change_tenant) ... ok
+test_delete (__main__.SnapshotProgress.test_delete) ... ok
+test_error (__main__.SnapshotProgress.test_error) ... ok
+test_hung (__main__.SnapshotProgress.test_hung) ... ok
+test_immediate (__main__.SnapshotProgress.test_immediate) ... ok
+test_late_list (__main__.SnapshotProgress.test_late_list) ... ok
+test_navigate (__main__.SnapshotProgress.test_navigate) ... ok
+test_not_on_page (__main__.SnapshotProgress.test_not_on_page) ... ok
+test_ready (__main__.SnapshotProgress.test_ready) ... ok
+test_unknown_state_stops (__main__.SnapshotProgress.test_unknown_state_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 18.388s
+
+OK
